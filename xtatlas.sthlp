@@ -2,6 +2,7 @@
 {* *! version 0.7.4 28dec2026}{...}
 {vieweralsosee "[R] logit" "help logit"}{...}
 {vieweralsosee "[R] net" "help net"}{...}
+
 {title:Title}
 
 {p2colset 5 16 18 2}{...}
@@ -28,7 +29,7 @@
 {pstd}Requires Stata 16 or later. All inputs are numeric. The dependent
 variable, opponent action, and regime must be coded 0 or 1. No external
 packages or network connections are required for estimation. Version 0.7.4 is
-a release candidate pending fresh-install verification in Stata.
+a release candidate; GitHub installation and BOS real-data estimation have been verified in Stata.
 
 {title:Description}
 
@@ -49,29 +50,40 @@ successful numerical convergence alone is not proof of identification.
 
 {phang}{cmd:panel()} identifies the persistent player; players must be nested
 within one independent cluster.
+
 {phang}{cmd:episode()} is a globally unique player-game identifier; both fixed
 and rematched opponents are supported. Each episode starts at round 1.
+
 {phang}{cmd:time()} is the consecutive integer round within an episode.
+
 {phang}{cmd:pair()} uniquely identifies the two-player game. Each pair-round
 has two distinct players with reciprocal recorded actions and a common regime
 and cluster. Do not reuse pair identifiers across games.
+
 {phang}{cmd:opponent()} specifies the opponent's observed binary action; only
 past actions enter the belief used at decision time.
+
 {phang}{cmd:regime()} specifies a predefined binary incentive environment.
 Both regimes require both outcomes and post-initial observations.
 A binary regime need not represent a macroeconomic regime.
+
 {phang}{cmd:payoffs()} gives two numeric payoff-difference variables in order:
 payoff of cooperation minus defection conditional on opponent cooperation
 (d_C), and conditional on opponent defection (d_D). Use common, documented
 units; sensible scaling is recommended.
+
 {phang}{cmd:opportunity()} supplies a predetermined difference in continuation
 utility. This must be externally constructed and justified; the command does
 not solve a dynamic game or choose a continuation equilibrium.
+
 {phang}{cmd:cluster()} identifies independent clusters, encompassing the
 dependence among both players and repeated histories; at least six are
 required and substantially more are recommended.
+
 {phang}{cmd:generate()} saves fitted probabilities in a new variable.
+
 {phang}{cmd:belief()} saves pre-decision beliefs in a new variable.
+
 {phang}{cmd:level()} sets the displayed transformed-parameter confidence level.
 
 {pstd}{it:if} and {it:in} may select complete episodes only, retaining both
@@ -148,6 +160,7 @@ replication scripts and are not the same as this new installation wrapper.
 {synopt:{cmd:e(calibration)}}probability calibration matrix{p_end}
 {synopt:{cmd:e(nash)}}Nash benchmark matrix{p_end}
 {synopt:{cmd:e(pretest)}}design support matrix{p_end}
+
 {synoptset 22 clear}{...}
 
 {pstd}Use {cmd:generate()} and {cmd:belief()} for in-sample output;
@@ -168,4 +181,5 @@ Evidence. American Economic Journal: Microeconomics 3(3):164-192.
 {title:Authors}
 
 {pstd}Dr. Zehra Yalniz (first author), Prof. Dr. Figen Buyukakin (second author), and Sinan Bedir (third author).
+
 {pstd}Research software, not yet submitted to SSC.
