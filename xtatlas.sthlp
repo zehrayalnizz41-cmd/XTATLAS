@@ -102,7 +102,10 @@ replication scripts and are not the same as this new installation wrapper.
 
 {title:Output}
 
-{pstd}The model summary precedes the native coefficient table. Cluster t inference uses G-1 degrees of freedom. Composite information criteria are descriptive and require identical samples and criteria for comparison. All fit measures are in-sample.
+{pstd}The model summary precedes the native coefficient table. Cluster t
+inference uses G-1 degrees of freedom. Composite information criteria are
+descriptive and require identical samples and criteria for comparison.
+All fit measures are in-sample descriptive measures.
 
 {title:Stored results}
 
@@ -161,7 +164,7 @@ replication scripts and are not the same as this new installation wrapper.
 {synopt:{cmd:e(nash)}}Nash benchmark matrix{p_end}
 {synopt:{cmd:e(pretest)}}design support matrix{p_end}
 
-{synoptset 22 clear}{...}
+{p2colreset}{...}
 
 {pstd}Use {cmd:generate()} and {cmd:belief()} for in-sample output;
 a general out-of-sample {cmd:predict} method is not implemented.
