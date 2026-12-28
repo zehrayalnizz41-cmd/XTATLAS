@@ -21,6 +21,9 @@ assert abs(e(ll)+6795.8113)<.05
 assert abs(e(brier)-.15401)<.0001
 assert !missing(phat,bhat) & inrange(phat,0,1) & inrange(bhat,0,1)
 assert abs(e(regime_p)-.02571)<.005
+assert !missing(e(cl_p_eff),e(claic),e(clbic),e(r2_adjusted),e(mse),e(brier_skill))
+assert abs(e(mse)-e(brier))<1e-10
+assert abs(e(brier_skill)-e(r2_sse))<1e-10
 nlcom (kappa0: exp(_b[ln_kappa0])) (kappa1: exp(_b[ln_kappa1])) ///
     (lambda0: invlogit(_b[logit_lambda0])) (lambda1: invlogit(_b[logit_lambda1])) ///
     (omega: exp(_b[ln_omega]))

@@ -29,3 +29,8 @@
   dataset LICENSE.txt; otherwise retain the download/build instructions.
 - Submit only the tested core and help plus documented examples according
   to SSC instructions; do not claim formal SSC acceptance.
+
+## v0.7.4 additional checks (pending)
+- Run full BOS report and confirm native coefficient table and publication table.
+- Verify composite information criteria and new e() scalars against independent calculations.
+- Preserve legacy results separately; do not label them newly validated v0.7.4 results.

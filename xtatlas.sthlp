@@ -1,5 +1,5 @@
 {smcl}
-{* *! version 0.7.1 28dec2026}{...}
+{* *! version 0.7.4 28dec2026}{...}
 {vieweralsosee "[R] logit" "help logit"}{...}
 {vieweralsosee "[R] net" "help net"}{...}
 {title:Title}
@@ -27,7 +27,7 @@
 
 {pstd}Requires Stata 16 or later. All inputs are numeric. The dependent
 variable, opponent action, and regime must be coded 0 or 1. No external
-packages or network connections are required for estimation. Version 0.7.1 is
+packages or network connections are required for estimation. Version 0.7.4 is
 a release candidate pending fresh-install verification in Stata.
 
 {title:Description}
@@ -88,6 +88,10 @@ The latter requires a locally reconstructed panel (see {cmd:data/README.md}).
 Both the original Monte Carlo and empirical v0.7.0 do-files are preserved as
 replication scripts and are not the same as this new installation wrapper.
 
+{title:Output}
+
+{pstd}The model summary precedes the native coefficient table. Cluster t inference uses G-1 degrees of freedom. Composite information criteria are descriptive and require identical samples and criteria for comparison. All fit measures are in-sample.
+
 {title:Stored results}
 
 {pstd}{cmd:xtatlas} stores the following in {cmd:e()}.
@@ -122,6 +126,28 @@ replication scripts and are not the same as this new installation wrapper.
 {synopt:{cmd:e(equality)}}transformed differences, SEs and t{p_end}
 {synopt:{cmd:e(starts)}}multistart convergence and fit data{p_end}
 {synopt:{cmd:e(sample)}}estimation sample indicator{p_end}
+{synopt:{cmd:e(cl_p_eff)}}effective parameters trace(H inverse J), uncorrected cluster score meat{p_end}
+{synopt:{cmd:e(claic)}}composite likelihood AIC{p_end}
+{synopt:{cmd:e(clbic)}}composite likelihood BIC using log(cluster count){p_end}
+{synopt:{cmd:e(r2_adjusted)}}descriptive adjusted SSE probability R2, not OLS{p_end}
+{synopt:{cmd:e(mse)}}mean squared probability error (Brier score){p_end}
+{synopt:{cmd:e(brier_skill)}}Brier skill relative to constant-rate benchmark{p_end}
+{synopt:{cmd:e(r2_tjur)}}Tjur probability R2{p_end}
+{synopt:{cmd:e(auc)}}in-sample area under ROC curve{p_end}
+{synopt:{cmd:e(logloss)}}in-sample mean negative log criterion{p_end}
+{synopt:{cmd:e(sensitivity)}}true positive rate at cutoff 0.5{p_end}
+{synopt:{cmd:e(specificity)}}true negative rate at cutoff 0.5{p_end}
+{synopt:{cmd:e(ndi)}}mean distance to augmented one-stage Nash benchmark{p_end}
+{synopt:{cmd:e(ndi_games)}}evaluated pair-rounds{p_end}
+{synopt:{cmd:e(ndi_excluded)}}excluded tied pair-rounds{p_end}
+{synopt:{cmd:e(p_cal)}}calibration moment p-value{p_end}
+{synopt:{cmd:e(p_serial)}}serial moment p-value{p_end}
+{synopt:{cmd:e(p_spec)}}specification moment p-value{p_end}
+{synopt:{cmd:e(p_all)}}joint moment p-value (exploratory){p_end}
+{synopt:{cmd:e(diagnostics)}}residual moment test matrix{p_end}
+{synopt:{cmd:e(calibration)}}probability calibration matrix{p_end}
+{synopt:{cmd:e(nash)}}Nash benchmark matrix{p_end}
+{synopt:{cmd:e(pretest)}}design support matrix{p_end}
 {synoptset 22 clear}{...}
 
 {pstd}Use {cmd:generate()} and {cmd:belief()} for in-sample output;

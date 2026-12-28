@@ -1,4 +1,4 @@
-# XTATLAS — Stata release candidate 0.7.1
+# XTATLAS — Stata release candidate 0.7.4
 
 **Authors (in order): Dr. Zehra Yalnız, Prof. Dr. Figen Büyükakın, Sinan Bedir.**
 
@@ -8,7 +8,7 @@ belief updating, and a user-defined continuation utility difference.
 
 **Release status:** The original balanced-dyad v0.6.0 Monte Carlo and BOS-specific
 v0.7.0 estimation do-files ran successfully in StataNow 19.5. The generic
-v0.7.1 installable wrapper is a release candidate, not yet tested in Stata;
+v0.7.4 installable wrapper is a release candidate; the updated reporting and fresh installation still require Stata validation;
 no claim of SSC acceptance or general finite-sample validity is made.
 Do not submit to SSC until tests/run_checks.do passes on a clean installation.
 
@@ -88,6 +88,22 @@ two incentive classes. This is not a causal macroeconomic regime comparison.
 The opportunity proxy and one-stage Nash reference do not constitute a full
 dynamic Nash equilibrium. See docs/MODEL.md.
 
+## Full empirical report (v0.7.4)
+
+```stata
+do "examples/XTATLAS_BOS_FULL_REPORT_v0_7_4.do" "data/XTATLAS_BOS_PANEL.dta"
+```
+
+The standalone report clears data and writes a timestamped log. The installed
+command displays a Stata-native coefficient table directly below the model summary,
+with cluster-robust SEs, t statistics (G-1 degrees of freedom), p-values and confidence
+intervals. The report also includes natural parameters, regime contrasts and a
+publication-ready table. Added descriptive metrics include effective parameter count,
+CLAIC, CLBIC, adjusted SSE R2, MSE and Brier skill. CLBIC uses log(G); compare only
+identical samples and criteria. All prediction measures are in-sample. With ten BOS
+sessions, inference is approximate. Legacy CSV and Monte Carlo results are retained
+as historical validation, not newly generated v0.7.4 results.
+
 ## Acceptance test
 
 ```stata
@@ -104,7 +120,7 @@ of Stata 16 compatibility; test that version before advertising it.
 
 ## License, authors and status
 
-Code license: to be designated by the authors before public release.
+Code license: MIT, as specified in LICENSE; confirm author approval before public release.
 Data/source citation is separate from the code license. The author list
 is subject to final author approval before public release. For SSC submission, supply authors' affiliations and a designated
 corresponding author contact, verify command-name availability, and retain
