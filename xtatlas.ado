@@ -1,5 +1,5 @@
 *! version 0.7.4 28dec2026
-*! Zehra Yalniz; Prof. Dr. Figen Buyukakin; Sinan Bedir
+*! Dr. Zehra Yalniz; Prof. Dr. Figen Buyukakin; Sinan Bedir
 *! Release candidate: generic, episode-based structural marginal choice estimator.
 program define xtatlas, eclass sortpreserve
     version 16.0
