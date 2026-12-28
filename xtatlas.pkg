@@ -1,0 +1,8 @@
+v 3
+d XTATLAS: Structural adaptive choice estimation for repeated two-player games
+d Version 0.7.1 (release candidate, pending Stata validation)
+d Requires Stata 16 or later (minimum version to be verified)
+d Authors: Zehra Yalniz; Prof. Dr. Figen Buyukakin; Sinan Bedir
+d Distribution-Date: 20261228
+f xtatlas.ado
+f xtatlas.sthlp

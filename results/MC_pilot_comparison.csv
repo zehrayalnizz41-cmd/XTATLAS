@@ -1,0 +1,8 @@
+﻿metric,pilot_100,main_500
+convergence,1,1
+null_kappa_rejection,0.02,0.052
+null_lambda_rejection,0.04,0.052
+null_joint_wald_rejection,0.05,0.06
+alternative_joint_wald_power,1,1
+null_all_moments_rejection,0.1,0.088
+alternative_all_moments_rejection,0.09,0.084
